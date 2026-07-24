@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Title bar -->
+  <div id="title-bar">
+    <span id="title-text">Pomodoro</span>
+    <div id="title-actions">
+      <button id="btn-theme" class="title-btn" title="Theme">◐</button>
+      <button id="btn-minimize" class="title-btn" title="Minimize">─</button>
+      <button id="btn-close" class="title-btn" title="Close">✕</button>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div id="app">
+    <!-- Round indicators -->
+    <div id="rounds">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <!-- Timer circle -->
+    <div id="timer-container">
+      <svg id="progress-ring" viewBox="0 0 200 200">
+        <circle
+          id="progress-bg"
+          cx="100" cy="100" r="90"
+          fill="none"
+          stroke="var(--ring-bg)"
+          stroke-width="6"
+        />
+        <circle
+          id="progress-fg"
+          cx="100" cy="100" r="90"
+          fill="none"
+          stroke="var(--accent)"
+          stroke-width="6"
+          stroke-linecap="round"
+          stroke-dasharray="565.49"
+          stroke-dashoffset="0"
+          transform="rotate(-90 100 100)"
+        />
+      </svg>
+      <div id="timer-display">25:00</div>
+    </div>
+
+    <!-- Mode label -->
+    <div id="mode-label">Focus</div>
+
+    <!-- Controls -->
+    <div id="controls">
+      <button id="btn-reset" class="ctrl-btn secondary" title="Reset">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+      </button>
+      <button id="btn-start" class="ctrl-btn primary" title="Start">
+        <svg id="icon-play" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <svg id="icon-pause" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+          <rect x="5" y="4" width="5" height="16"></rect>
+          <rect x="14" y="4" width="5" height="16"></rect>
+        </svg>
+      </button>
+      <button id="btn-skip" class="ctrl-btn secondary" title="Skip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 17 19 12 13 7 13 17"></polygon>
+          <polygon points="5 17 11 12 5 7 5 17"></polygon>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
